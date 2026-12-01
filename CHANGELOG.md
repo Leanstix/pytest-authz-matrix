@@ -3,6 +3,12 @@
 All notable changes will be documented in this file. The project follows semantic versioning once
 the public API leaves alpha.
 
+## [0.5.0.post1] - 2026-12-01
+
+- Refresh PyPI project description to reflect the automatic authorization checks and executed coverage introduced through 0.5.0.
+- Replace the hard-coded README version with a live PyPI badge and use absolute documentation links.
+- Documentation and release metadata only; no authorization behavior changes.
+
 ## [0.5.0] - 2026-11-22
 
 - Show executed authorization coverage and reasons for unchecked routes in Django and FastAPI.
