@@ -1,14 +1,30 @@
 # pytest-authz-matrix
 
+[![PyPI](https://img.shields.io/pypi/v/pytest-authz-matrix)](https://pypi.org/project/pytest-authz-matrix/)
+
 [![CI](https://github.com/Leanstix/pytest-authz-matrix/actions/workflows/ci.yml/badge.svg)](https://github.com/Leanstix/pytest-authz-matrix/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/Leanstix/pytest-authz-matrix/blob/main/LICENSE)
 
-Authorization contract testing for Python web APIs.
+Authorization contract testing and automated permission coverage for Python web APIs.
 
-`pytest-authz-matrix` expands one pytest test into the complete actor x resource-relationship
-matrix for an endpoint. It has first-class adapters for **Django REST Framework** and **FastAPI**,
-with a generic fallback for custom test clients.
+`pytest-authz-matrix` helps developers detect broken access control, cross-tenant data exposure,
+and authorization regressions before release. It supports **Django, Django REST Framework,
+and FastAPI**, with a generic fallback for custom test clients.
+
+## Features
+
+- **Configuration-free checks:** use `check_django()` or `check_fastapi(app)` to test supported
+  declared authentication and permission requirements without a YAML contract file.
+- **Explicit authorization contracts:** expand one pytest test into actor × resource-relationship
+  cases, including owner, outsider, anonymous, and application-defined identities.
+- **Automatic framework and route discovery:** discover API routes and select supported client adapters.
+- **Executed coverage:** see checked and unchecked routes, with reasons for coverage gaps in
+  Django and FastAPI; enforce a minimum coverage threshold with `min_coverage`.
+- **CI reporting:** terminal and JSON reports, route-contract coverage thresholds, and configurable
+  status expectations.
+- **Flexible overrides:** supply actor clients, concrete resource URLs, request bodies, and
+  expected statuses for application-specific checks.
 
 It is built for authorization bugs ordinary authentication tests miss:
 
@@ -18,8 +34,10 @@ It is built for authorization bugs ordinary authentication tests miss:
 - an endpoint returns `403` when policy requires concealing existence with `404`;
 - a new API route ships without a corresponding authorization contract.
 
-> **Status:** `0.2.0` is alpha. Contracts remain explicit: the plugin discovers routes and tests
-> declared authorization policy, but it does not guess arbitrary business authorization rules.
+> **Status:** Alpha. The plugin checks supported framework declarations and explicit authorization
+> contracts; it does not infer arbitrary business authorization rules. Use explicit contracts for
+> object-level, tenancy, and other application-specific policies. See the
+> [changelog](https://github.com/Leanstix/pytest-authz-matrix/blob/main/CHANGELOG.md) for release details.
 
 ## Installation
 
@@ -173,7 +191,7 @@ def authz_app():
 With `format: json` (the default), the FastAPI adapter sends the body through the client's `json=`
 parameter. `format: form`, `format: data`, and `format: null` use form/data semantics.
 
-See [`docs/fastapi.md`](docs/fastapi.md) and [`examples/fastapi`](examples/fastapi).
+See [`docs/fastapi.md`](https://github.com/Leanstix/pytest-authz-matrix/blob/main/docs/fastapi.md) and [`examples/fastapi`](https://github.com/Leanstix/pytest-authz-matrix/tree/main/examples/fastapi).
 
 ## Resource relationships
 
@@ -294,10 +312,10 @@ project fixtures rather than importing them into the plugin.
 
 ## Configuration and design
 
-- [`docs/configuration.md`](docs/configuration.md)
-- [`docs/design.md`](docs/design.md)
-- [`docs/fastapi.md`](docs/fastapi.md)
-- [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- [`docs/configuration.md`](https://github.com/Leanstix/pytest-authz-matrix/blob/main/docs/configuration.md)
+- [`docs/design.md`](https://github.com/Leanstix/pytest-authz-matrix/blob/main/docs/design.md)
+- [`docs/fastapi.md`](https://github.com/Leanstix/pytest-authz-matrix/blob/main/docs/fastapi.md)
+- [`CONTRIBUTING.md`](https://github.com/Leanstix/pytest-authz-matrix/blob/main/CONTRIBUTING.md)
 
 ## License
 
